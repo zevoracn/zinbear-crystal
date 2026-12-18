@@ -1,8 +1,7 @@
 
-// =========================
-// ZINBEAR SITE INTERACTIONS
-// =========================
-
+/* =========================
+   ZINBEAR SITE SCRIPT
+========================= */
 
 // Update copyright year
 
@@ -15,27 +14,28 @@ if (yearElement) {
 
 // Mobile navigation
 
-const menuToggle = document.querySelector('.menu-toggle');
-
+const menuToggle = document.getElementById('menuToggle');
 const navigation = document.getElementById('nav');
 
 if (menuToggle && navigation) {
 
   menuToggle.addEventListener('click', () => {
 
-    const isOpen = navigation.classList.toggle('open');
+    navigation.classList.toggle('open');
+
+    const isOpen = navigation.classList.contains('open');
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
 
     menuToggle.setAttribute(
       'aria-expanded',
       String(isOpen)
     );
 
-    menuToggle.textContent = isOpen ? '✕' : '☰';
-
   });
 
 
-  // Close menu after clicking a navigation link
+  // Close navigation after selecting a link
 
   navigation.querySelectorAll('a').forEach((link) => {
 
@@ -43,12 +43,12 @@ if (menuToggle && navigation) {
 
       navigation.classList.remove('open');
 
+      menuToggle.textContent = '☰';
+
       menuToggle.setAttribute(
         'aria-expanded',
         'false'
       );
-
-      menuToggle.textContent = '☰';
 
     });
 
