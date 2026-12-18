@@ -46,7 +46,9 @@ img {
   padding: 100px 0;
 }
 
-/* Navigation */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .site-header {
   width: 100%;
@@ -98,7 +100,9 @@ img {
   cursor: pointer;
 }
 
-/* Hero */
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
   background: linear-gradient(110deg, #faf8fc, #f3eef8);
@@ -174,7 +178,9 @@ img {
   object-fit: cover;
 }
 
-/* Collection */
+/* =====================================
+   COLLECTION / GENERAL PRODUCT CARDS
+===================================== */
 
 .section-heading {
   text-align: center;
@@ -236,31 +242,39 @@ img {
   letter-spacing: 0.5px;
 }
 
-/* About */
+/* =====================================
+   ABOUT
+===================================== */
 
 .about-section {
-  background: var(--lavender);
+  background: #ffffff;
+  color: var(--text);
   text-align: center;
 }
 
 .about-content {
   max-width: 720px;
+  margin: 0 auto;
 }
 
 .about-content h2 {
+  color: #493d55;
   margin-bottom: 25px;
 }
 
 .about-content > p:last-child {
-  color: var(--muted);
+  color: #77717e;
   font-size: 15px;
   line-height: 2;
 }
 
-/* Footer */
+/* =====================================
+   FOOTER
+===================================== */
 
 .site-footer {
-  background: #fff;
+  background: #806995;
+  color: #ffffff;
   padding: 65px 0 25px;
   text-align: center;
 }
@@ -268,10 +282,15 @@ img {
 .footer-logo {
   display: inline-block;
   margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.site-footer .logo span {
+  color: #e6d9f1;
 }
 
 .footer-description {
-  color: var(--muted);
+  color: #ffffff;
   font-size: 13px;
   margin-bottom: 25px;
 }
@@ -288,42 +307,49 @@ img {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  transition: color 0.2s;
+  color: #ffffff;
+  transition: opacity 0.2s;
 }
 
 .social-links a:hover {
-  color: var(--purple);
+  opacity: 0.75;
 }
 
 .social-links svg {
   width: 19px;
   height: 19px;
   fill: none;
-  stroke: currentColor;
+  stroke: #ffffff;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .social-links a:nth-child(2) svg {
-  fill: currentColor;
+  fill: #ffffff;
   stroke: none;
 }
 
 .footer-note {
   font-size: 11px;
-  color: var(--muted);
+  color: #ffffff;
   margin-bottom: 35px;
 }
 
 .copyright {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
   padding-top: 22px;
-  color: var(--muted);
+  color: #ffffff;
   font-size: 11px;
 }
 
-/* Product Detail */
+/* =====================================
+   PRODUCT DETAIL PAGE
+===================================== */
+
+.product-page {
+  padding-bottom: 70px;
+}
 
 .breadcrumb {
   color: var(--muted);
@@ -337,209 +363,10 @@ img {
 
 .product-detail {
   display: grid;
-  grid-template-columns: 1fr 0.85fr;
-  gap: 65px;
-  padding: 20px 0 100px;
-  align-items: start;
-}
-
-.gallery-main {
-  background: #faf9fb;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-}
-
-.gallery-main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gallery-thumbnails {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.gallery-thumbnail {
-  border: 1px solid var(--border);
-  background: #faf9fb;
-  padding: 0;
-  cursor: pointer;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-}
-
-.gallery-thumbnail.active {
-  border: 2px solid var(--purple);
-}
-
-.gallery-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.product-info {
-  padding-top: 15px;
-}
-
-.product-info h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 38px;
-  font-weight: 400;
-  line-height: 1.3;
-  margin-bottom: 15px;
-}
-
-.product-subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 30px;
-}
-
-.product-info h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 21px;
-  font-weight: 400;
-  margin: 30px 0 10px;
-}
-
-.product-info p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.detail-button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 13px 25px;
-  background: var(--purple);
-  color: white;
-  font-size: 13px;
-}
-
-.detail-button:hover {
-  background: var(--purple-dark);
-}
-
-/* Mobile */
-
-@media (max-width: 768px) {
-  .section-padding {
-    padding: 70px 0;
-  }
-
-  .nav-container {
-    min-height: 68px;
-  }
-
-  .menu-toggle {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 8px;
-  }
-
-  .menu-toggle span {
-    width: 23px;
-    height: 2px;
-    background: var(--text);
-  }
-
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 68px;
-    left: 0;
-    right: 0;
-    padding: 20px 5%;
-    background: white;
-    border-bottom: 1px solid var(--border);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .main-nav.open {
-    display: flex;
-  }
-
-  .hero {
-    padding: 45px 0;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .hero-content {
-    padding: 0;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero-image {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px 14px;
-  }
-
-  .product-card h3 {
-    font-size: 16px;
-  }
-
-  .product-detail {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding-bottom: 70px;
-  }
-
-  .product-info {
-    padding-top: 0;
-  }
-
-  .product-info h1 {
-    font-size: 32px;
-  }
-
-  .social-links {
-    gap: 22px;
-  }
-}
-
-@media (max-width: 380px) {
-  .hero h1 {
-    font-size: 36px;
-  }
-
-  .product-grid {
-    gap: 25px 10px;
-  }
-}
-
-/* =====================================
-   PRODUCT DETAIL PAGE
-===================================== */
-
-.product-page {
-  padding-bottom: 70px;
-}
-
-.product-detail {
-  display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 55px;
   align-items: start;
+  padding: 20px 0 100px;
   margin-top: 30px;
 }
 
@@ -550,6 +377,7 @@ img {
 
 .gallery-main {
   width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #faf9fc;
   border-radius: 12px;
@@ -558,6 +386,7 @@ img {
 .gallery-main img {
   display: block;
   width: 100%;
+  height: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
@@ -577,12 +406,14 @@ img {
   background: #fff;
   cursor: pointer;
   opacity: 0.75;
+  aspect-ratio: 1 / 1;
   transition: all 0.25s ease;
 }
 
 .gallery-thumbnail img {
   display: block;
   width: 100%;
+  height: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
 }
@@ -590,16 +421,19 @@ img {
 .gallery-thumbnail:hover,
 .gallery-thumbnail.active {
   opacity: 1;
-  border-color: #a98bc5;
+  border: 2px solid #a98bc5;
 }
 
 .product-info {
   min-width: 0;
+  padding-top: 15px;
 }
 
 .product-info h1 {
   margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 32px;
+  font-weight: 400;
   line-height: 1.3;
 }
 
@@ -608,6 +442,19 @@ img {
   color: #8b7b98;
   font-size: 14px;
   line-height: 1.7;
+}
+
+.product-info h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 30px 0 10px;
+}
+
+.product-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .detail-section {
@@ -630,16 +477,23 @@ img {
   line-height: 1.85;
 }
 
-.detail-button {
-  display: inline-block;
-  margin-top: 8px;
-}
-
 .material-item,
 .meaning-item {
   font-weight: 400;
 }
 
+.detail-button {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 13px 25px;
+  background: var(--purple);
+  color: white;
+  font-size: 13px;
+}
+
+.detail-button:hover {
+  background: var(--purple-dark);
+}
 
 /* =====================================
    RELATED PRODUCTS
@@ -678,6 +532,7 @@ img {
   display: block;
   color: inherit;
   text-decoration: none;
+  text-align: center;
   transition: transform 0.25s ease;
 }
 
@@ -687,11 +542,12 @@ img {
 
 .related-card img {
   display: block;
-  width: 100%;
+  width: 50%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 10px;
   background: #faf9fc;
+  margin: 0 auto;
 }
 
 .related-card h3 {
@@ -706,74 +562,16 @@ img {
   font-size: 13px;
 }
 
-
 /* =====================================
-   MOBILE LAYOUT
+   PAGINATION
+   Used by the Shop page if shared CSS is needed
 ===================================== */
 
-@media (max-width: 768px) {
-
-  .product-page {
-    padding-bottom: 45px;
-  }
-
-  .product-detail {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    margin-top: 20px;
-  }
-
-  .product-info h1 {
-    font-size: 26px;
-  }
-
-  .detail-section {
-    margin-bottom: 23px;
-  }
-
-  .detail-section h2 {
-    font-size: 19px;
-  }
-
-  .detail-section p {
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .related-products {
-    margin-top: 55px;
-    padding-top: 35px;
-  }
-
-  .related-heading h2 {
-    font-size: 23px;
-  }
-
-  .related-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px 12px;
-  }
-
-  .related-card h3 {
-    font-size: 14px;
-  }
-
-}
-/* Make related product images smaller */
-.related-card img {
-  width: 50%;
-  margin: 0 auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-}
-
-.related-card {
-  text-align: center;
-}
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 45px;
 }
@@ -798,44 +596,156 @@ img {
   cursor: not-allowed;
 }
 
-/* Homepage color adjustment */
+/* =====================================
+   MOBILE
+===================================== */
 
-/* About section: white background */
-.about-section {
-  background: #ffffff;
-  color: #38333e;
+@media (max-width: 768px) {
+
+  .section-padding {
+    padding: 70px 0;
+  }
+
+  /* Navigation */
+
+  .nav-container {
+    min-height: 68px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .menu-toggle span {
+    width: 23px;
+    height: 2px;
+    background: var(--text);
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 20px 5%;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  /* Hero */
+
+  .hero {
+    padding: 45px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* General product grid */
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 14px;
+  }
+
+  .product-card h3 {
+    font-size: 16px;
+  }
+
+  /* Product detail */
+
+  .product-page {
+    padding-bottom: 45px;
+  }
+
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 70px;
+    margin-top: 20px;
+  }
+
+  .product-info {
+    padding-top: 0;
+  }
+
+  .product-info h1 {
+    font-size: 26px;
+  }
+
+  .detail-section {
+    margin-bottom: 23px;
+  }
+
+  .detail-section h2 {
+    font-size: 19px;
+  }
+
+  .detail-section p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Related products */
+
+  .related-products {
+    margin-top: 55px;
+    padding-top: 35px;
+  }
+
+  .related-heading h2 {
+    font-size: 23px;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+
+  .related-card h3 {
+    font-size: 14px;
+  }
+
+  /* Footer */
+
+  .social-links {
+    gap: 22px;
+  }
 }
 
-.about-section h2 {
-  color: #493d55;
-}
+@media (max-width: 380px) {
 
-.about-section p {
-  color: #77717e;
-}
+  .hero h1 {
+    font-size: 36px;
+  }
 
-/* Footer: purple background */
-.site-footer {
-  background: #806995;
-  color: #ffffff;
-}
-
-.site-footer .logo,
-.site-footer .footer-description,
-.site-footer .footer-note,
-.site-footer .copyright,
-.site-footer .social-links a {
-  color: #ffffff;
-}
-
-.site-footer .logo span {
-  color: #e6d9f1;
-}
-
-.site-footer .social-links svg {
-  stroke: #ffffff;
-}
-
-.site-footer .copyright {
-  border-top-color: rgba(255, 255, 255, 0.25);
+  .product-grid {
+    gap: 25px 10px;
+  }
 }
