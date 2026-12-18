@@ -1,354 +1,425 @@
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Update copyright year
-  const yearElements = document.querySelectorAll(".current-year");
+// =====================================
+// ZINBEAR PRODUCT DATA
+// =====================================
 
-  yearElements.forEach(function (element) {
-    element.textContent = new Date().getFullYear();
-  });
-
-  // Mobile navigation
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.querySelector(".main-nav");
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = mainNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    mainNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  // Product image gallery
-  const mainImage = document.querySelector("#main-product-image");
-  const thumbnails = document.querySelectorAll(".gallery-thumbnail");
-
-  if (mainImage && thumbnails.length > 0) {
-    thumbnails.forEach(function (thumbnail) {
-      thumbnail.addEventListener("click", function () {
-        const image = thumbnail.querySelector("img");
-
-        if (!image) return;
-
-        mainImage.src = image.src;
-        mainImage.alt = image.alt;
-
-        thumbnails.forEach(function (item) {
-          item.classList.remove("active");
-        });
-
-        thumbnail.classList.add("active");
-      });
-    });
-  }
-});
-
-/* =====================================
-   ZINBEAR - Main JavaScript
-   9 Product Detail System
-===================================== */
-
-// 1. Footer year
-document.querySelectorAll(".current-year").forEach((element) => {
-  element.textContent = new Date().getFullYear();
-});
-
-
-// 2. Mobile navigation
-const menuToggle = document.querySelector(".menu-toggle");
-const mainNav = document.querySelector(".main-nav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    mainNav.classList.toggle("active", !isOpen);
-  });
-
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menuToggle.setAttribute("aria-expanded", "false");
-      mainNav.classList.remove("active");
-    });
-  });
-}
-
-
-// 3. Product database
 const products = {
 
-  // PRODUCT 1
   1: {
-    name: "Woven Bracelet",
-
-    subtitle:
-      "Golden Yellow Crystal · Amethyst · Adjustable Design",
+    name: "Woven Crystal Bracelet",
+    subtitle: "Yellow Tower Crystal · Amethyst · Adjustable Design",
 
     images: [
       "assets/product%20crystal%2001.png",
       "assets/product%20crystal%2001-01.png",
-      "assets/product%20crystal%2001-02.png",
-      "assets/product%20crystal%2001-03.png"
+      "assets/product%20crystal%2001-03.png",
+      "assets/product%20crystal%2001-02.png"
     ],
 
     introduction:
-      "A delicate woven bracelet combining golden-yellow crystal and purple amethyst. Inspired by elegance and positive energy, its adjustable design offers a comfortable fit for different wrist sizes.",
+      "A delicate woven crystal bracelet featuring 6mm Yellow Tower Crystal and Amethyst beads with copper accents. Its adjustable design offers a comfortable fit for different wrist sizes, making it a lovely accessory for everyday wear.",
 
     materials: [
-      "Golden Yellow Crystal: 6mm, copper accents",
+      "Yellow Tower Crystal: 6mm, copper accents",
       "Amethyst: 6mm, copper accents",
       "Adjustable woven design"
     ],
 
-    crystalMeaning: [
-      {
-        name: "Golden Yellow Crystal",
-        meaning:
-          "Traditionally associated with wealth, abundance, confidence, and positive energy."
-      },
-      {
-        name: "Amethyst",
-        meaning:
-          "Traditionally associated with calmness, intuition, spiritual awareness, and inner peace."
-      },
-      {
-        name: "Together",
-        meaning:
-          "A symbolic combination of abundance, wisdom, and inner harmony."
-      }
+    meanings: [
+      "Yellow Tower Crystal is traditionally associated with abundance, confidence, optimism, and positive energy.",
+      "Amethyst is traditionally associated with calmness, intuition, wisdom, and inner peace.",
+      "Together, these crystals symbolize abundance, clarity, and inner harmony."
     ]
   },
 
+  2: {
+    name: "Lemon Yellow Crystal Bracelet",
+    subtitle: "Lemon Yellow Crystal · Glass Gourd Charm · Copper Accents",
 
-  PRODUCT 2
+    images: [
+      "assets/product%20crystal%2002.png",
+      "assets/product%20crystal%2002-01.png",
+      "assets/product%20crystal%2002-02.png",
+      "assets/product%20crystal%2002-03.png"
+    ],
 
+    introduction:
+      "A charming crystal bracelet featuring 8mm lemon yellow crystal beads and a delicate glass gourd charm with copper accents. Inspired by traditional symbolism, this design brings together vibrant color and meaningful details.",
 
-  // PRODUCT 3
+    materials: [
+      "Lemon Yellow Crystal: 8mm",
+      "Glass Gourd Charm",
+      "Copper Accents"
+    ],
+
+    meanings: [
+      "Lemon Yellow Crystal is traditionally associated with joy, abundance, optimism, and positive energy.",
+      "In traditional Chinese culture, the gourd is regarded as a symbol of protection, blessings, and good fortune.",
+      "Together, they create a meaningful combination symbolizing happiness, abundance, protection, and good fortune."
+    ]
+  },
+
   3: {
-    name: "Product 3",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 4
   4: {
-    name: "Product 4",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 5
   5: {
-    name: "Product 5",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 6
   6: {
-    name: "Product 6",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 7
   7: {
-    name: "Product 7",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 8
   8: {
-    name: "Product 8",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   },
 
-
-  // PRODUCT 9
   9: {
-    name: "Product 9",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
+    name: "Christmas Crystal Bracelet",
+    subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
+    images: [
+      "assets/product%20crystal%2003.png",
+      "assets/product%20crystal%2003-01.png",
+      "assets/product%20crystal%2003-02.png",
+      "assets/product%20crystal%2003-03.png"
+    ],
+    introduction:
+      "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
+    materials: [
+      "White Phantom Quartz",
+      "Green Rutilated Quartz",
+      "Red Flower Agate",
+      "Yellow Tower Crystal",
+      "Yellow Tower Crystal Cube Beads",
+      "Bead Size: approximately 10–14mm",
+      "Copper Accents"
+    ],
+    meanings: [
+      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
+      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
+      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
+      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
+      "Together, these crystals symbolize growth, vitality, joy, and abundance."
+    ]
   }
 
 };
 
 
-// 4. Product detail page
-const productId = new URLSearchParams(window.location.search).get("id");
-const product = products[productId];
+// =====================================
+// LOAD CURRENT PRODUCT
+// =====================================
 
-if (document.querySelector(".product-detail")) {
+const params = new URLSearchParams(window.location.search);
+const requestedId = Number(params.get("id"));
+const currentId = products[requestedId] ? requestedId : 1;
+const currentProduct = products[currentId];
 
-  const mainImage = document.getElementById("main-product-image");
-  const thumbnails = document.querySelector(".gallery-thumbnails");
-  const productInfo = document.querySelector(".product-info");
+document.title = `${currentProduct.name} | ZINBEAR`;
 
-  if (!product) {
-    if (productInfo) {
-      productInfo.innerHTML = `
-        <h1>Product Not Found</h1>
-        <p>Sorry, this product is currently unavailable.</p>
-        <a class="detail-button" href="index.html#products">
-          Back to Collection
-        </a>
-      `;
-    }
-  } else {
+document.getElementById("product-name").textContent = currentProduct.name;
+document.getElementById("product-subtitle").textContent = currentProduct.subtitle;
+document.getElementById("breadcrumb-product-name").textContent = currentProduct.name;
+document.getElementById("product-introduction").textContent = currentProduct.introduction;
 
-    // Product name and subtitle
-    const title = productInfo.querySelector("h1");
-    const subtitle = productInfo.querySelector(".product-subtitle");
 
-    if (title) title.textContent = product.name;
-    if (subtitle) subtitle.textContent = product.subtitle;
+// =====================================
+// PRODUCT MATERIALS
+// =====================================
 
-    // Update browser title
-    document.title = `${product.name} | ZINBEAR`;
+const materialsContainer = document.getElementById("product-materials");
 
-    // Update product images
-    if (mainImage && product.images.length > 0) {
-      mainImage.src = product.images[0];
-      mainImage.alt = `ZINBEAR ${product.name}`;
-    }
+currentProduct.materials.forEach(item => {
+  const paragraph = document.createElement("p");
+  paragraph.className = "material-item";
+  paragraph.textContent = item;
+  materialsContainer.appendChild(paragraph);
+});
 
-    // Update thumbnails
-    if (thumbnails) {
-      thumbnails.innerHTML = "";
 
-      product.images.forEach((image, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className =
-          index === 0
-            ? "gallery-thumbnail active"
-            : "gallery-thumbnail";
+// =====================================
+// CRYSTAL MEANINGS
+// =====================================
 
-        button.setAttribute(
-          "aria-label",
-          `View product image ${index + 1}`
-        );
+const meaningsContainer = document.getElementById("product-meanings");
 
-        const img = document.createElement("img");
-        img.src = image;
-        img.alt = `${product.name} view ${index + 1}`;
+currentProduct.meanings.forEach(item => {
+  const paragraph = document.createElement("p");
+  paragraph.className = "meaning-item";
+  paragraph.textContent = item;
+  meaningsContainer.appendChild(paragraph);
+});
 
-        button.appendChild(img);
-        thumbnails.appendChild(button);
 
-        button.addEventListener("click", () => {
-          if (mainImage) {
-            mainImage.src = image;
-            mainImage.alt = `${product.name} view ${index + 1}`;
-          }
+// =====================================
+// FOUR PRODUCT IMAGES
+// =====================================
 
-          thumbnails
-            .querySelectorAll(".gallery-thumbnail")
-            .forEach((item) => item.classList.remove("active"));
+const mainImage = document.getElementById("main-product-image");
+const thumbnailsContainer = document.querySelector(".gallery-thumbnails");
 
-          button.classList.add("active");
-        });
-      });
-    }
+mainImage.src = currentProduct.images[0];
+mainImage.alt = currentProduct.name;
 
-    // Update product introduction
-    const headings = productInfo.querySelectorAll("h2");
+currentProduct.images.forEach((image, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "gallery-thumbnail";
 
-    const introductionHeading = [...headings].find(
-      (item) => item.textContent.trim() === "Product Introduction"
-    );
-
-    const materialsHeading = [...headings].find(
-      (item) => item.textContent.trim() === "Materials & Details"
-    );
-
-    const meaningHeading = [...headings].find(
-      (item) => item.textContent.trim() === "Crystal Meaning"
-    );
-
-    if (introductionHeading) {
-      const paragraph = introductionHeading.nextElementSibling;
-      if (paragraph && paragraph.tagName === "P") {
-        paragraph.textContent = product.introduction;
-      }
-    }
-
-    // Update materials
-    if (materialsHeading) {
-      const list = document.createElement("ul");
-      list.className = "product-materials";
-
-      product.materials.forEach((material) => {
-        const item = document.createElement("li");
-        item.textContent = material;
-        list.appendChild(item);
-      });
-
-      const oldContent = materialsHeading.nextElementSibling;
-      if (oldContent) oldContent.replaceWith(list);
-    }
-
-    // Update crystal meanings
-    if (meaningHeading) {
-      const container = document.createElement("div");
-      container.className = "crystal-meaning-list";
-
-      product.crystalMeaning.forEach((crystal) => {
-        const section = document.createElement("div");
-        section.className = "crystal-meaning-item";
-
-        const heading = document.createElement("h3");
-        heading.textContent = crystal.name;
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = crystal.meaning;
-
-        section.appendChild(heading);
-        section.appendChild(paragraph);
-        container.appendChild(section);
-      });
-
-      const oldContent = meaningHeading.nextElementSibling;
-      if (oldContent) oldContent.replaceWith(container);
-    }
+  if (index === 0) {
+    button.classList.add("active");
   }
+
+  button.setAttribute("aria-label", `View product image ${index + 1}`);
+
+  const thumbnailImage = document.createElement("img");
+  thumbnailImage.src = image;
+  thumbnailImage.alt = `${currentProduct.name} view ${index + 1}`;
+
+  button.appendChild(thumbnailImage);
+
+  button.addEventListener("click", () => {
+    mainImage.src = image;
+
+    document.querySelectorAll(".gallery-thumbnail").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+  });
+
+  thumbnailsContainer.appendChild(button);
+});
+
+
+// =====================================
+// RANDOMLY SHOW THREE OTHER PRODUCTS
+// =====================================
+
+const relatedGrid = document.getElementById("related-products-grid");
+
+const otherProductIds = Object.keys(products)
+  .map(Number)
+  .filter(id => id !== currentId);
+
+// Shuffle the products randomly
+for (let i = otherProductIds.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [otherProductIds[i], otherProductIds[j]] =
+    [otherProductIds[j], otherProductIds[i]];
+}
+
+// Select three products
+const recommendedIds = otherProductIds.slice(0, 3);
+
+recommendedIds.forEach(id => {
+  const product = products[id];
+
+  const link = document.createElement("a");
+  link.className = "related-card";
+  link.href = `product.html?id=${id}`;
+
+  const image = document.createElement("img");
+  image.src = product.images[0];
+  image.alt = product.name;
+  image.loading = "lazy";
+
+  const name = document.createElement("h3");
+  name.textContent = product.name;
+
+  const label = document.createElement("span");
+  label.textContent = "View Product →";
+
+  link.appendChild(image);
+  link.appendChild(name);
+  link.appendChild(label);
+
+  relatedGrid.appendChild(link);
+});
+
+
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mainNav = document.querySelector(".main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+  });
 }
 
 
-// 5. Basic product gallery fallback
-// Keeps the first image visible if no thumbnails are available.
+// =====================================
+// FOOTER YEAR
+// =====================================
+
+document.querySelectorAll(".current-year").forEach(element => {
+  element.textContent = new Date().getFullYear();
+});
