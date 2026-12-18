@@ -6,7 +6,7 @@
 const products = {
 
   1: {
-    name: "Woven Crystal Bracelet",
+    name: "ZINBEAR | Natural Crystal Jewelry",
     subtitle: "Yellow Tower Crystal · Amethyst · Adjustable Design",
 
     images: [
