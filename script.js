@@ -24,12 +24,6 @@ const products = {
       "Amethyst: 6mm, copper accents",
       "Adjustable woven design"
     ],
-
-    meanings: [
-      "Yellow Tower Crystal is traditionally associated with abundance, confidence, optimism, and positive energy.",
-      "Amethyst is traditionally associated with calmness, intuition, wisdom, and inner peace.",
-      "Together, these crystals symbolize abundance, clarity, and inner harmony."
-    ]
   },
 
   2: {
@@ -51,12 +45,6 @@ const products = {
       "Glass Gourd Charm",
       "Copper Accents"
     ],
-
-    meanings: [
-      "Lemon Yellow Crystal is traditionally associated with joy, abundance, optimism, and positive energy.",
-      "In traditional Chinese culture, the gourd is regarded as a symbol of protection, blessings, and good fortune.",
-      "Together, they create a meaningful combination symbolizing happiness, abundance, protection, and good fortune."
-    ]
   },
 
   3: {
@@ -82,14 +70,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   4: {
@@ -112,13 +92,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   5: {
@@ -141,13 +114,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   6: {
@@ -170,13 +136,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   7: {
@@ -199,13 +158,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   8: {
@@ -228,13 +180,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   },
 
   9: {
@@ -257,13 +202,6 @@ const products = {
       "Bead Size: approximately 10–14mm",
       "Copper Accents"
     ],
-    meanings: [
-      "White Phantom Quartz is traditionally associated with clarity, growth, and new beginnings.",
-      "Green Rutilated Quartz is traditionally associated with vitality, renewal, and prosperity.",
-      "Red Flower Agate is traditionally associated with passion, confidence, and personal growth.",
-      "Yellow Tower Crystal is traditionally associated with abundance, optimism, and confidence.",
-      "Together, these crystals symbolize growth, vitality, joy, and abundance."
-    ]
   }
 
 };
