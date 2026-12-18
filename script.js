@@ -96,10 +96,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2004.png",
+      "assets/product%20crystal%2004-01.png",
+      "assets/product%20crystal%2004-02.png",
+      "assets/product%20crystal%2004-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
@@ -125,10 +125,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2005.png",
+      "assets/product%20crystal%2005-01.png",
+      "assets/product%20crystal%2005-02.png",
+      "assets/product%20crystal%2005-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
@@ -154,10 +154,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2006.png",
+      "assets/product%20crystal%2006-01.png",
+      "assets/product%20crystal%2006-02.png",
+      "assets/product%20crystal%2006-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
@@ -183,10 +183,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2007.png",
+      "assets/product%20crystal%2007-01.png",
+      "assets/product%20crystal%2007-02.png",
+      "assets/product%20crystal%2007-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
@@ -212,10 +212,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2008.png",
+      "assets/product%20crystal%2008-01.png",
+      "assets/product%20crystal%2008-02.png",
+      "assets/product%20crystal%2008-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
@@ -241,10 +241,10 @@ const products = {
     name: "Christmas Crystal Bracelet",
     subtitle: "White Phantom · Green Rutilated Quartz · Red Flower Agate · Yellow Tower Crystal",
     images: [
-      "assets/product%20crystal%2003.png",
-      "assets/product%20crystal%2003-01.png",
-      "assets/product%20crystal%2003-02.png",
-      "assets/product%20crystal%2003-03.png"
+      "assets/product%20crystal%2009.png",
+      "assets/product%20crystal%2009-01.png",
+      "assets/product%20crystal%2009-02.png",
+      "assets/product%20crystal%2009-03.png"
     ],
     introduction:
       "A festive crystal bracelet combining White Phantom, Green Rutilated Quartz, Red Flower Agate, and Yellow Tower Crystal in a distinctive seasonal design. Featuring a mix of natural crystal shapes and warm copper accents, this bracelet brings together colorful details inspired by the Christmas season.",
