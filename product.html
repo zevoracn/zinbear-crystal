@@ -26,7 +26,8 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container product-page">
+
     <div class="breadcrumb">
       <a href="index.html">Home</a> /
       <a href="index.html#products">Collection</a> /
@@ -55,14 +56,22 @@
         <p class="product-subtitle" id="product-subtitle"></p>
 
         <div class="product-description">
-          <h2>Product Introduction</h2>
-          <p id="product-introduction"></p>
 
-          <h2>Materials & Details</h2>
-          <p id="product-materials"></p>
+          <section class="detail-section">
+            <h2>Product Introduction</h2>
+            <p id="product-introduction"></p>
+          </section>
 
-          <h2>Crystal Meaning</h2>
-          <div id="product-meanings"></div>
+          <section class="detail-section">
+            <h2>Materials &amp; Details</h2>
+            <div id="product-materials"></div>
+          </section>
+
+          <section class="detail-section">
+            <h2>Crystal Meaning</h2>
+            <div id="product-meanings"></div>
+          </section>
+
         </div>
 
         <a
@@ -75,6 +84,17 @@
       </div>
 
     </section>
+
+    <section class="related-products">
+      <div class="related-heading">
+        <p class="eyebrow">DISCOVER MORE</p>
+        <h2>You May Also Like</h2>
+        <p>Explore more pieces from the ZINBEAR collection.</p>
+      </div>
+
+      <div class="related-grid" id="related-products-grid"></div>
+    </section>
+
   </main>
 
   <footer class="site-footer" id="contact">
