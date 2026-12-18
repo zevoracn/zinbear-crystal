@@ -127,15 +127,7 @@ const products = {
   },
 
 
-  // PRODUCT 2
-  2: {
-    name: "Product 2",
-    subtitle: "Crystal Jewelry · Elegant Design",
-    images: [],
-    introduction: "Product introduction coming soon.",
-    materials: [],
-    crystalMeaning: []
-  },
+  PRODUCT 2
 
 
   // PRODUCT 3
