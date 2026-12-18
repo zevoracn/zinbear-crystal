@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shop | ZINBEAR Natural Crystal Jewelry</title>
+  <meta name="description" content="Explore the ZINBEAR crystal jewelry collection. Discover thoughtfully selected crystal bracelets with natural beauty and traditional symbolism.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #38333e;
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f0edf3;
+      background: #fff;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #66547d;
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      color: #947bb5;
+    }
+
+    .shop-hero {
+      padding: 75px 20px 65px;
+      text-align: center;
+      background: linear-gradient(135deg, #fbf9fd, #f2edf8);
+    }
+
+    .shop-hero .eyebrow {
+      color: #947bb5;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .shop-hero h1 {
+      font-size: 38px;
+      font-weight: 500;
+      margin-bottom: 15px;
+      color: #42364f;
+    }
+
+    .shop-hero p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: #77717e;
+      font-size: 15px;
+    }
+
+    .shop-container {
+      max-width: 1200px;
+      padding: 65px 25px 90px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: 25px;
+      font-weight: 500;
+      color: #493d55;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      font-size: 14px;
+      color: #89828f;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 38px 28px;
+    }
+
+    .product-card {
+      display: block;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #f8f6fa;
+      border-radius: 5px;
+      margin-bottom: 17px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.04);
+    }
+
+    .product-card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: #51435f;
+      margin-bottom: 7px;
+    }
+
+    .product-card p {
+      font-size: 13px;
+      color: #89828f;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .view-product {
+      display: inline-block;
+      margin-top: 13px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #8b70aa;
+      border-bottom: 1px solid #cbbbdc;
+      padding-bottom: 3px;
+    }
+
+    .shop-note {
+      margin-top: 75px;
+      padding: 45px 20px;
+      text-align: center;
+      background: #f8f5fb;
+    }
+
+    .shop-note h2 {
+      font-size: 24px;
+      font-weight: 500;
+      color: #493d55;
+      margin-bottom: 12px;
+    }
+
+    .shop-note p {
+      color: #817987;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #8c75a7;
+      color: white;
+      font-size: 13px;
+      letter-spacing: 1px;
+      border-radius: 3px;
+    }
+
+    .contact-button:hover {
+      background: #705b89;
+    }
+
+    footer {
+      padding: 25px 15px;
+      text-align: center;
+      color: #99919f;
+      font-size: 12px;
+      border-top: 1px solid #f0edf3;
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        height: 65px;
+        padding: 0 5%;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .nav {
+        gap: 17px;
+        font-size: 12px;
+      }
+
+      .shop-hero {
+        padding: 55px 20px 48px;
+      }
+
+      .shop-hero h1 {
+        font-size: 29px;
+      }
+
+      .shop-container {
+        padding: 45px 15px 65px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 14px;
+      }
+
+      .product-card h3 {
+        font-size: 14px;
+      }
+
+      .product-card p {
+        font-size: 12px;
+      }
+
+      .section-heading h2 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .nav {
+        gap: 11px;
+      }
+
+      .nav a {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">ZINBEAR</a>
+
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="shop-hero">
+    <div class="eyebrow">NATURAL BEAUTY · EVERYDAY MEANING</div>
+    <h1>Discover Our Collection</h1>
+    <p>
+      Explore thoughtfully selected crystal bracelets,
+      each bringing together natural beauty and meaningful details.
+    </p>
+  </section>
+
+  <main class="shop-container">
+
+    <div class="section-heading">
+      <h2>Crystal Jewelry Collection</h2>
+      <p>Find a piece that reflects your own style and meaning.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <a href="product.html?id=1" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2001.png"
+               alt="Woven Crystal Bracelet">
+        </div>
+        <h3>Woven Crystal Bracelet</h3>
+        <p>A delicate blend of golden-yellow crystal and amethyst.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=2" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2002.png"
+               alt="Lemon Yellow Crystal Bracelet">
+        </div>
+        <h3>Lemon Yellow Crystal Bracelet</h3>
+        <p>Bright yellow crystals with a traditional glass gourd charm.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=3" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A festive mix of colorful natural crystals.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=4" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A colorful crystal blend inspired by the warmth of Christmas.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=5" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A meaningful combination of natural crystals.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=6" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A vibrant crystal design celebrating fresh beginnings.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=7" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>Thoughtfully paired crystals symbolizing growth and harmony.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=8" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A festive accessory filled with wishes for happiness.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+      <a href="product.html?id=9" class="product-card">
+        <div class="product-image">
+          <img src="assets/product%20crystal%2003.png"
+               alt="Christmas Crystal Bracelet">
+        </div>
+        <h3>Christmas Crystal Bracelet</h3>
+        <p>A seasonal piece representing vitality and confidence.</p>
+        <span class="view-product">VIEW PRODUCT →</span>
+      </a>
+
+    </div>
+  </main>
+
+  <section class="shop-note">
+    <h2>Find Your Meaningful Piece</h2>
+    <p>Have a question about a product? We'd love to hear from you.</p>
+    <a href="mailto:zinnal17@outlook.com" class="contact-button">
+      CONTACT US
+    </a>
+  </section>
+
+  <footer>
+    © <span id="year"></span> ZINBEAR. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
