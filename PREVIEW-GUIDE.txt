@@ -1,0 +1,12 @@
+ZINBEAR - Latest full website preview
+
+1. Extract this ZIP file.
+2. Open the zinbear_home_preview folder.
+3. Double-click index.html to view the homepage.
+4. Use the top navigation to preview Shop and About.
+5. Click any product card in Shop to open the dynamic Product page (product.html?id=1 etc.).
+
+All pages share the same typography direction (Cormorant Garamond + DM Sans), lavender/white palette, and deep-purple floral footer.
+Product names, descriptions, and repeated product photos are placeholders for preview only.
+Google Fonts are loaded online; an internet connection is needed to display the selected fonts.
+This is a preview package. Do not upload it over the live website until final approval.
