@@ -759,3 +759,14 @@ img {
   }
 
 }
+/* Make related product images smaller */
+.related-card img {
+  width: 50%;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.related-card {
+  text-align: center;
+}
