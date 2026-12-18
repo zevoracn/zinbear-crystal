@@ -1,4 +1,5 @@
-const product = {
+window.ZINBEAR_PRODUCTS = window.ZINBEAR_PRODUCTS || {};
+window.ZINBEAR_PRODUCTS[3] = {
   id: 3,
   name: "Christmas Natural Crystal Bracelet",
   image: "assets/product crystal 03.png",
