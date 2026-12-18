@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zevoracn.github.io/zinbear-crystal/sitemap.xml
