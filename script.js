@@ -216,7 +216,9 @@ const requestedId = Number(params.get("id"));
 const currentId = products[requestedId] ? requestedId : 1;
 const currentProduct = products[currentId];
 
-document.title = `${currentProduct.name} | ZINBEAR`;
+if (document.querySelector(".product-detail")) {
+  document.title = currentProduct.name + " | ZINBEAR";
+}
 
 document.getElementById("product-name").textContent = currentProduct.name;
 document.getElementById("product-subtitle").textContent = currentProduct.subtitle;
