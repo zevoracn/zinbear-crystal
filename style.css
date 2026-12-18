@@ -757,3 +757,34 @@ img {
   letter-spacing: normal;
   text-transform: none;
 }
+/* Compact Footer */
+.site-footer {
+  padding: 18px 0 10px !important;
+}
+
+.site-footer .footer-logo {
+  margin: 0 0 2px !important;
+  line-height: 1.2;
+}
+
+.site-footer .footer-description {
+  margin: 0 0 8px !important;
+  line-height: 1.4;
+}
+
+.site-footer .social-links {
+  margin: 0 0 8px !important;
+  gap: 20px;
+  line-height: 1.4;
+}
+
+.site-footer .footer-note {
+  margin: 0 0 10px !important;
+  line-height: 1.4;
+}
+
+.site-footer .copyright {
+  margin: 0 !important;
+  padding-top: 8px !important;
+  line-height: 1.4;
+}
