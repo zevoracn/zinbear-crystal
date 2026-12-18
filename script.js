@@ -1,39 +1,57 @@
 
-// Contact information
-const CONTACT_EMAIL = 'zinnal17@outlook.com';
-const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61594101297794';
+// =========================
+// ZINBEAR SITE INTERACTIONS
+// =========================
+
 
 // Update copyright year
-const year = document.getElementById('year');
-if (year) {
-  year.textContent = new Date().getFullYear();
+
+const yearElement = document.getElementById('year');
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
 }
 
-// Update email link, if present
-const emailText = document.getElementById('emailText');
-if (emailText) {
-  emailText.textContent = CONTACT_EMAIL;
-  emailText.href = 'mailto:' + CONTACT_EMAIL;
-}
-
-// Update Facebook link, if present
-const facebookText = document.getElementById('facebookText');
-if (facebookText) {
-  facebookText.href = FACEBOOK_URL;
-}
 
 // Mobile navigation
-const menu = document.querySelector('.hamb');
-const nav = document.getElementById('nav');
 
-if (menu && nav) {
-  menu.addEventListener('click', () => {
-    nav.classList.toggle('open');
+const menuToggle = document.querySelector('.menu-toggle');
+
+const navigation = document.getElementById('nav');
+
+if (menuToggle && navigation) {
+
+  menuToggle.addEventListener('click', () => {
+
+    const isOpen = navigation.classList.toggle('open');
+
+    menuToggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+
   });
 
-  document.querySelectorAll('nav a').forEach(link => {
+
+  // Close menu after clicking a navigation link
+
+  navigation.querySelectorAll('a').forEach((link) => {
+
     link.addEventListener('click', () => {
-      nav.classList.remove('open');
+
+      navigation.classList.remove('open');
+
+      menuToggle.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+
+      menuToggle.textContent = '☰';
+
     });
+
   });
+
 }
