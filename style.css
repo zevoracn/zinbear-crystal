@@ -797,3 +797,45 @@ img {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* Homepage color adjustment */
+
+/* About section: white background */
+.about-section {
+  background: #ffffff;
+  color: #38333e;
+}
+
+.about-section h2 {
+  color: #493d55;
+}
+
+.about-section p {
+  color: #77717e;
+}
+
+/* Footer: purple background */
+.site-footer {
+  background: #806995;
+  color: #ffffff;
+}
+
+.site-footer .logo,
+.site-footer .footer-description,
+.site-footer .footer-note,
+.site-footer .copyright,
+.site-footer .social-links a {
+  color: #ffffff;
+}
+
+.site-footer .logo span {
+  color: #e6d9f1;
+}
+
+.site-footer .social-links svg {
+  stroke: #ffffff;
+}
+
+.site-footer .copyright {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
