@@ -770,3 +770,30 @@ img {
 .related-card {
   text-align: center;
 }
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 45px;
+}
+
+.pagination button {
+  border: 1px solid #d8cde3;
+  background: #fff;
+  color: #705b89;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.pagination button.active,
+.pagination button:hover {
+  background: #8c75a7;
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
