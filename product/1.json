@@ -1,6 +1,7 @@
 
 {
-  "id": 1,
+  "id": 1,"supplier_code": "107740",
+"product_code": "107740zinbear0001",
   "name": "Woven Crystal Bracelet",
   "image": "assets/product crystal 01.png",
   "subtitle": "A Little Beauty in Every Detail",
