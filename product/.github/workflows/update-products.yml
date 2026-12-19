@@ -1,0 +1,63 @@
+
+name: Update Product List
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'product/*.json'
+      - 'product/**/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-products:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate products.json
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          product_dir = Path("product")
+          product_ids = []
+
+          for file in product_dir.rglob("*.json"):
+              with file.open("r", encoding="utf-8") as f:
+                  data = json.load(f)
+
+              product_id = data.get("id")
+
+              if isinstance(product_id, int) and not isinstance(product_id, bool):
+                  product_ids.append(product_id)
+
+          product_ids = sorted(set(product_ids))
+
+          with open("products.json", "w", encoding="utf-8") as f:
+              json.dump(product_ids, f, indent=2)
+              f.write("\n")
+
+          print("Updated product IDs:", product_ids)
+          PY
+
+      - name: Commit updated product list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add products.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update products.json"
+            git push
+          else
+            echo "No changes to products.json"
+          fi
