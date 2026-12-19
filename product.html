@@ -129,7 +129,7 @@ function loadProduct(productId) {
   loadingProducts[productId] = new Promise((resolve) => {
 
     const script = document.createElement("script");
-    script.src = `product/${productId}.js`;
+    script.src = `product/${productId}.json`;
 
     script.onload = function () {
       resolve(window.ZINBEAR_PRODUCTS?.[productId] || null);
