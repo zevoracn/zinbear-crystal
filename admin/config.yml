@@ -37,7 +37,16 @@ collections:
       - label: "Main Image"
         name: "image"
         widget: "image"
-
+        
+        - label: "Additional Images"
+  name: "additional_images"
+  widget: "list"
+  required: false
+  field:
+    label: "Image"
+    name: "image"
+    widget: "image"
+    
       - label: "Subtitle"
         name: "subtitle"
         widget: "string"
