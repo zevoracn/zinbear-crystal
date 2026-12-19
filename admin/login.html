@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZINBEAR Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f7fb;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .panel {
+      background: white;
+      padding: 32px;
+      border-radius: 14px;
+      width: min(360px, calc(100% - 64px));
+      box-shadow: 0 4px 24px #0001;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 7px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      border: 0;
+      background: #7355a5;
+      color: white;
+      cursor: pointer;
+    }
+    #message { margin-top: 16px; }
+    a { color: #7355a5; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h2>ZINBEAR Admin Login</h2>
+    <p>Sign in to manage your products.</p>
+
+    <input id="email" type="email" placeholder="Email address" autocomplete="username">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+    <button id="login">Sign In</button>
+    <p id="message"></p>
+
+    <p><a href="forgot-password.html">Forgot password?</a></p>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://voaxmqminqihgwpbqrsl.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_s3fgiAUbDqCjYGqWtPbXww_sjt4Ma5h";
+
+    const client = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    document.getElementById("login").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        return;
+      }
+
+      const { data, error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      message.textContent = "Login successful!";
+
+      sessionStorage.setItem(
+        "zinbear_access_token",
+        data.session.access_token
+      );
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
