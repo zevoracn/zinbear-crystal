@@ -2,3 +2,49 @@
 backend:
   name: turbo-github
   turbo_site_id: 29a73f43-adbc-4816-b9d3-4ead80402997
+
+media_folder: "assets"
+public_folder: "/zinbear-crystal/assets"
+
+collections:
+  - name: "products"
+    label: "Products"
+    folder: "product"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    identifier_field: "id"
+    fields:
+      - label: "Product ID"
+        name: "id"
+        widget: "number"
+        value_type: "int"
+      - label: "Product Name"
+        name: "name"
+        widget: "string"
+      - label: "Main Image"
+        name: "image"
+        widget: "image"
+      - label: "Subtitle"
+        name: "subtitle"
+        widget: "string"
+        required: false
+      - label: "Product Introduction"
+        name: "introduction"
+        widget: "text"
+      - label: "Materials & Details"
+        name: "materials"
+        widget: "text"
+      - label: "Crystal Meaning"
+        name: "meaning"
+        widget: "text"
+      - label: "Recommendations"
+        name: "recommendations"
+        widget: "list"
+        required: false
+        field:
+          label: "Product ID"
+          name: "product_id"
+          widget: "number"
+          value_type: "int"
