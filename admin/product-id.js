@@ -9,25 +9,19 @@
     name: "preSave",
 
     handler: async function ({ entry }) {
-      // Only process the Products collection.
-      if (entry.get("collection") !== "products") {
-        return;
-      }
-
       const data = entry.get("data");
 
       const existingId = data.get("id");
       const existingCode = data.get("product_code");
 
-      // Preserve existing product IDs.
-      if (existingId && existingCode) {
+      // Preserve existing IDs when editing products.
+      if (existingId != null && existingCode) {
         return;
       }
 
-      // Never allocate a new number if only one ID exists.
-      if (existingId || existingCode) {
+      if (existingId != null || existingCode) {
         throw new Error(
-          "Product ID is incomplete. Please check this product before saving."
+          "Product ID is incomplete. Please check this product."
         );
       }
 
@@ -42,7 +36,6 @@
         );
       }
 
-      // Get the current Supabase login session.
       const { data: sessionData, error: sessionError } =
         await window.zinbearSupabase.auth.getSession();
 
@@ -52,7 +45,6 @@
         );
       }
 
-      // Request automatic ID allocation.
       const { data: result, error } =
         await window.zinbearSupabase.functions.invoke(
           "generate-product-id",
@@ -69,27 +61,29 @@
         );
       }
 
-      if (!result || !result.success || !result.product_code) {
+      if (
+        !result ||
+        !result.success ||
+        typeof result.product_code !== "string"
+      ) {
         throw new Error("Invalid product ID response.");
       }
 
-      // Extract the global sequence number.
       const match = result.product_code.match(
-        /^\d{6}zinbear(\d+)$/
+        /^\d{6}zinbear(\d{4})$/
       );
 
       if (!match) {
-        throw new Error("Generated product ID has an invalid format.");
+        throw new Error("Generated product ID format is invalid.");
       }
 
       const internalId = Number(match[1]);
 
-      // Write both IDs into the product data.
       return data
         .set("id", internalId)
         .set("product_code", result.product_code);
     }
   });
 
-  console.info("ZINBEAR automatic product ID listener registered.");
+  console.info("ZINBEAR product ID listener registered.");
 })();
