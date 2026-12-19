@@ -16,29 +16,46 @@ collections:
     format: "json"
     identifier_field: "id"
     fields:
-      - label: "Product ID"
+      - label: "Internal Product ID"
         name: "id"
         widget: "number"
         value_type: "int"
+
+      - label: "Supplier Code"
+        name: "supplier_code"
+        widget: "string"
+        required: false
+
+      - label: "Public Product ID"
+        name: "product_code"
+        widget: "string"
+        required: false
+
       - label: "Product Name"
         name: "name"
         widget: "string"
+
       - label: "Main Image"
         name: "image"
         widget: "image"
+
       - label: "Subtitle"
         name: "subtitle"
         widget: "string"
         required: false
+
       - label: "Product Introduction"
         name: "introduction"
         widget: "text"
+
       - label: "Materials & Details"
         name: "materials"
         widget: "text"
+
       - label: "Crystal Meaning"
         name: "meaning"
         widget: "text"
+
       - label: "Recommendations"
         name: "recommendations"
         widget: "list"
