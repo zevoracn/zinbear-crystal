@@ -5,8 +5,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZINBEAR Admin</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <script>
+    const SUPABASE_URL = "https://voaxmqminqihgwpbqrsl.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_s3fgiAUbDqCjYGqWtPbXww_sjt4Ma5h";
+
+    window.zinbearSupabase = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+  </script>
+
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
