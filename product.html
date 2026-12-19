@@ -40,18 +40,17 @@
       <div class="section-kicker">THE ZINBEAR COLLECTION</div>
 
       <h1 id="product-name">Woven Crystal Bracelet</h1>
+
       <p id="product-code" class="product-code"></p>
+
       <h3>Product Introduction</h3>
-      <p>A beautifully woven crystal bracelet combining golden and purple crystal accents. Its adjustable design makes it easy to fit different wrist sizes.</p>
+      <p id="product-introduction"></p>
 
       <h3>Materials &amp; Details</h3>
-      <p>Golden Phantom Quartz beads (6mm)
-Amethyst beads (6mm)
-Copper-tone findings
-Adjustable woven cord</p>
+      <p id="product-materials"></p>
 
       <h3>Crystal Meaning</h3>
-      <p>Golden Phantom Quartz is traditionally associated with abundance and confidence, while Amethyst is often linked to calmness and clarity.</p>
+      <p id="product-meaning"></p>
 
       <a class="email-btn"
          href="mailto:zinnal17@outlook.com?subject=ZINBEAR%20Product%20Inquiry">
@@ -116,7 +115,7 @@ const allProductIds = [1, 2, 3, 4, 5];
 
 const loadingProducts = {};
 
-// 使用 fetch 正确读取 JSON 文件
+// 读取产品 JSON
 function loadProduct(productId) {
   if (loadingProducts[productId]) {
     return loadingProducts[productId];
@@ -146,7 +145,7 @@ function getImageUrl(path) {
   return new URL(path, document.baseURI).href;
 }
 
-// 随机打乱产品顺序
+// 随机打乱数组
 function shuffle(array) {
   const result = [...array];
 
@@ -168,21 +167,37 @@ async function initProduct() {
     return;
   }
 
-  // 显示产品资料
-  document.getElementById("product-name").textContent = item.name;
+  // 产品名称
+  document.getElementById("product-name").textContent =
+    item.name || "";
 
+  // 对外产品编号
+  document.getElementById("product-code").textContent =
+    item.product_code
+      ? "Product No. " + item.product_code
+      : "";
+
+  // 产品图片
   document.getElementById("product-image").src =
     getImageUrl(item.image);
 
-  document.getElementById("product-image").alt = item.name;
+  document.getElementById("product-image").alt =
+    item.name || "ZINBEAR Crystal Product";
 
-  document.title = item.name + " | ZINBEAR";
+  // 网页标题
+  document.title = (item.name || "Crystal Bracelet") + " | ZINBEAR";
 
-  const paragraphs = document.querySelectorAll(".detail-copy > p");
+  // 产品介绍
+  document.getElementById("product-introduction").textContent =
+    item.introduction || "";
 
-  paragraphs[0].textContent = item.introduction || "";
-  paragraphs[1].textContent = item.materials || "";
-  paragraphs[2].textContent = item.meaning || "";
+  // 材料与细节
+  document.getElementById("product-materials").textContent =
+    item.materials || "";
+
+  // 水晶寓意
+  document.getElementById("product-meaning").textContent =
+    item.meaning || "";
 
   // 排除当前产品
   const otherIds = allProductIds.filter(
@@ -213,17 +228,28 @@ async function initProduct() {
 
     const image = document.createElement("img");
     image.src = getImageUrl(product.image);
-    image.alt = product.name;
+    image.alt = product.name || "ZINBEAR Crystal Product";
     image.loading = "lazy";
 
+    const title = document.createElement("h3");
+    title.textContent = product.name || "";
+
+    const description = document.createElement("p");
+    description.textContent = product.subtitle || "";
+
+    const view = document.createElement("span");
+    view.className = "view";
+    view.textContent = "VIEW DETAILS →";
+
     imageWrap.appendChild(image);
-    link.appendChild(imageWrap);
+    link.append(imageWrap, title, description, view);
 
     container.appendChild(link);
   });
 }
 
 initProduct();
+
 </script>
 
 </body>
