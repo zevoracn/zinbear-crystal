@@ -14,6 +14,7 @@ collections:
     extension: "json"
     format: "json"
     identifier_field: "id"
+    summary: "Product No. {{product_code}}"
     fields:
       - label: "Internal Product ID"
         name: "id"
