@@ -18,18 +18,17 @@ collections:
     fields:
       - label: "Internal Product ID"
         name: "id"
-        widget: "number"
-        value_type: "int"
+        widget: "hidden"
 
       - label: "Supplier Code"
         name: "supplier_code"
         widget: "string"
-        required: false
+        required: true
+        pattern: ['^\d{6}$', "Supplier Code must contain exactly 6 digits"]
 
       - label: "Public Product ID"
         name: "product_code"
-        widget: "string"
-        required: false
+        widget: "hidden"
 
       - label: "Product Name"
         name: "name"
