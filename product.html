@@ -34,6 +34,9 @@
           ZINBEAR · NATURAL CRYSTAL COLLECTION
         </div>
       </div>
+
+      <!-- Product Image Thumbnails -->
+      <div class="gallery-thumbnails" id="gallery-thumbnails"></div>
     </div>
 
     <div class="detail-copy">
@@ -157,6 +160,90 @@ function shuffle(array) {
   return result;
 }
 
+// 加载产品图片组
+function renderProductGallery(item) {
+  const mainImage = document.getElementById("product-image");
+  const thumbnailContainer =
+    document.getElementById("gallery-thumbnails");
+
+  // 兼容字符串数组，以及对象数组
+  const additionalImages = Array.isArray(item.additional_images)
+    ? item.additional_images
+        .map(image => {
+          if (typeof image === "string") return image;
+          if (image && typeof image.image === "string") {
+            return image.image;
+          }
+          return "";
+        })
+        .filter(Boolean)
+    : [];
+
+  // 主图放在第一张，后面接额外图片
+  const imagePaths = [
+    item.image,
+    ...additionalImages
+  ].filter(Boolean);
+
+  // 去除重复图片
+  const uniqueImages = [...new Set(imagePaths)];
+
+  if (uniqueImages.length === 0) {
+    thumbnailContainer.innerHTML = "";
+    return;
+  }
+
+  // 默认显示第一张图片
+  function selectImage(index) {
+    const selectedPath = uniqueImages[index];
+
+    mainImage.src = getImageUrl(selectedPath);
+    mainImage.alt = item.name || "ZINBEAR Crystal Product";
+
+    thumbnailContainer
+      .querySelectorAll(".gallery-thumbnail")
+      .forEach((button, buttonIndex) => {
+        button.classList.toggle(
+          "active",
+          buttonIndex === index
+        );
+      });
+  }
+
+  // 生成缩略图
+  thumbnailContainer.innerHTML = "";
+
+  uniqueImages.forEach((path, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gallery-thumbnail";
+    button.setAttribute(
+      "aria-label",
+      `View product image ${index + 1}`
+    );
+
+    const thumbnail = document.createElement("img");
+    thumbnail.src = getImageUrl(path);
+    thumbnail.alt =
+      `${item.name || "Product"} image ${index + 1}`;
+    thumbnail.loading = "lazy";
+
+    button.appendChild(thumbnail);
+
+    button.addEventListener("click", () => {
+      selectImage(index);
+    });
+
+    thumbnailContainer.appendChild(button);
+  });
+
+  // 只有一张图片时隐藏缩略图区域
+  thumbnailContainer.style.display =
+    uniqueImages.length > 1 ? "flex" : "none";
+
+  selectImage(0);
+}
+
 // 加载当前产品
 async function initProduct() {
   const item = await loadProduct(id);
@@ -177,15 +264,12 @@ async function initProduct() {
       ? "Product No. " + item.product_code
       : "";
 
-  // 产品图片
-  document.getElementById("product-image").src =
-    getImageUrl(item.image);
-
-  document.getElementById("product-image").alt =
-    item.name || "ZINBEAR Crystal Product";
+  // 产品图片组
+  renderProductGallery(item);
 
   // 网页标题
-  document.title = (item.name || "Crystal Bracelet") + " | ZINBEAR";
+  document.title =
+    (item.name || "Crystal Bracelet") + " | ZINBEAR";
 
   // 产品介绍
   document.getElementById("product-introduction").textContent =
@@ -211,7 +295,9 @@ async function initProduct() {
     randomIds.map(productId => loadProduct(productId))
   );
 
-  const container = document.getElementById("recommended-products");
+  const container =
+    document.getElementById("recommended-products");
+
   container.innerHTML = "";
 
   recommendedItems.forEach((product, index) => {
