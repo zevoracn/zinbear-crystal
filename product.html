@@ -107,53 +107,51 @@ Adjustable woven cord</p>
 </footer>
 
 <script>
+
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id")) || 1;
 
-// 所有产品ID：以后新增产品时，只需要在这里增加ID
-const allProductIds = [1, 2, 3, 4];
+// 当前已有产品 ID
+const allProductIds = [1, 2, 3, 4, 5];
 
-// 记录已经加载过的产品文件
 const loadingProducts = {};
 
+// 使用 fetch 正确读取 JSON 文件
 function loadProduct(productId) {
-
-  if (window.ZINBEAR_PRODUCTS?.[productId]) {
-    return Promise.resolve(window.ZINBEAR_PRODUCTS[productId]);
-  }
-
   if (loadingProducts[productId]) {
     return loadingProducts[productId];
   }
 
-  loadingProducts[productId] = new Promise((resolve) => {
-
-    const script = document.createElement("script");
-    script.src = `product/${productId}.json`;
-
-    script.onload = function () {
-      resolve(window.ZINBEAR_PRODUCTS?.[productId] || null);
-    };
-
-    script.onerror = function () {
-      resolve(null);
-    };
-
-    document.body.appendChild(script);
-
-  });
+  loadingProducts[productId] = fetch(
+    `product/${productId}.json`,
+    { cache: "no-cache" }
+  )
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Product not found");
+      }
+      return response.json();
+    })
+    .catch(error => {
+      console.error(`Cannot load product ${productId}:`, error);
+      return null;
+    });
 
   return loadingProducts[productId];
 }
 
+// 图片路径处理
+function getImageUrl(path) {
+  if (!path) return "";
+  return new URL(path, document.baseURI).href;
+}
+
 // 随机打乱产品顺序
 function shuffle(array) {
-
   const result = [...array];
 
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
     [result[i], result[j]] = [result[j], result[i]];
   }
 
@@ -162,7 +160,6 @@ function shuffle(array) {
 
 // 加载当前产品
 async function initProduct() {
-
   const item = await loadProduct(id);
 
   if (!item) {
@@ -171,39 +168,38 @@ async function initProduct() {
     return;
   }
 
-  // 显示当前产品资料
+  // 显示产品资料
   document.getElementById("product-name").textContent = item.name;
 
   document.getElementById("product-image").src =
-    item.image.replace(/ /g, "%20");
+    getImageUrl(item.image);
+
+  document.getElementById("product-image").alt = item.name;
 
   document.title = item.name + " | ZINBEAR";
 
   const paragraphs = document.querySelectorAll(".detail-copy > p");
 
-  paragraphs[0].textContent = item.introduction;
-  paragraphs[1].textContent = item.materials;
-  paragraphs[2].textContent = item.meaning;
+  paragraphs[0].textContent = item.introduction || "";
+  paragraphs[1].textContent = item.materials || "";
+  paragraphs[2].textContent = item.meaning || "";
 
-  // 排除当前产品ID
+  // 排除当前产品
   const otherIds = allProductIds.filter(
     productId => productId !== id
   );
 
-  // 随机选择最多3个产品
+  // 随机推荐最多3个产品
   const randomIds = shuffle(otherIds).slice(0, 3);
 
-  // 读取推荐产品资料
   const recommendedItems = await Promise.all(
     randomIds.map(productId => loadProduct(productId))
   );
 
   const container = document.getElementById("recommended-products");
-
   container.innerHTML = "";
 
   recommendedItems.forEach((product, index) => {
-
     if (!product) return;
 
     const productId = randomIds[index];
@@ -216,7 +212,7 @@ async function initProduct() {
     imageWrap.className = "image-wrap";
 
     const image = document.createElement("img");
-    image.src = product.image.replace(/ /g, "%20");
+    image.src = getImageUrl(product.image);
     image.alt = product.name;
     image.loading = "lazy";
 
@@ -224,9 +220,7 @@ async function initProduct() {
     link.appendChild(imageWrap);
 
     container.appendChild(link);
-
   });
-
 }
 
 initProduct();
