@@ -1,6 +1,7 @@
 
 {
-  "id": 2,
+  "id": 2,"supplier_code": "107706",
+"product_code": "107706zinbear0002",
   "name": "Lemon Yellow Crystal Bracelet",
   "image": "assets/product crystal 02.png",
   "subtitle": "A Touch of Sunshine",
