@@ -173,3 +173,11 @@
     padding: 0 8px;
   }
 }
+/* Product Published Date */
+.product-published {
+  margin: -12px 0 28px;
+  color: #99909c;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
