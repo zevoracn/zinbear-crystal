@@ -336,7 +336,7 @@
     });
 
   function openChat(event) {
-  if (event) {
+  if (event && typeof event.preventDefault === "function") {
     event.preventDefault();
   }
 
