@@ -8,7 +8,7 @@
     return;
   }
 
-  // 顾客聊天使用独立的登录存储，不读取后台管理员 Session
+  // 顾客聊天使用独立的登录存储
   const client = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
@@ -22,15 +22,24 @@
     }
   );
 
-  const productId = Number(
+  // 首页没有产品 ID，使用 0 表示普通咨询
+  const urlProductId = Number(
     new URLSearchParams(location.search).get("id")
-  ) || 1;
+  );
+
+  const productId =
+    Number.isInteger(urlProductId) && urlProductId > 0
+      ? urlProductId
+      : 0;
+
+  const isGeneralInquiry = productId === 0;
 
   let conversationId = null;
   let channel = null;
   let sending = false;
 
   const style = document.createElement("style");
+
   style.textContent = `
     #zb-chat-panel {
       position: fixed;
@@ -170,11 +179,15 @@
       <button id="zb-chat-close" type="button"
         aria-label="Close chat">×</button>
     </div>
+
     <div id="zb-chat-product"></div>
+
     <div id="zb-chat-messages"></div>
+
     <div id="zb-chat-status">
       Send us a message. We'll reply as soon as possible.
     </div>
+
     <form id="zb-chat-form">
       <input id="zb-chat-input"
         type="text"
@@ -182,6 +195,7 @@
         placeholder="Type your message..."
         autocomplete="off"
         required>
+
       <button id="zb-chat-send" type="submit">SEND</button>
     </form>
   `;
@@ -204,7 +218,7 @@
     statusBox.textContent = message;
   }
 
-  // 根据数据库消息 ID 去重，防止主动发送和 Realtime 重复显示
+  // 消息 ID 去重
   function addMessage(message) {
     if (!message || !message.id) return;
 
@@ -225,10 +239,11 @@
     bubble.textContent = message.message || "";
 
     messagesBox.appendChild(bubble);
+
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
-  // 获取独立的顾客匿名身份
+  // 获取顾客匿名身份
   async function getCustomer() {
     const { data, error } = await client.auth.getSession();
 
@@ -245,6 +260,7 @@
     return result.data.user;
   }
 
+  // 加载历史消息
   async function loadMessages() {
     const { data, error } = await client
       .from("chat_messages")
@@ -255,9 +271,11 @@
     if (error) throw error;
 
     messagesBox.innerHTML = "";
+
     (data || []).forEach(addMessage);
   }
 
+  // 初始化聊天
   async function startChat() {
     if (conversationId) return;
 
@@ -268,13 +286,23 @@
     console.log("ZINBEAR customer UID:", customer.id);
     console.log("Is anonymous:", customer.is_anonymous);
 
-    const productName =
-      document.getElementById("product-name")?.textContent.trim()
-      || "ZINBEAR Product";
+    let productName;
 
+    if (isGeneralInquiry) {
+      productName = "General Inquiry";
+    } else {
+      productName =
+        document.getElementById("product-name")?.textContent.trim()
+        || "ZINBEAR Product";
+    }
+
+    // 显示当前咨询类型
     document.getElementById("zb-chat-product").textContent =
-      "Product No. " + productId + " · " + productName;
+      isGeneralInquiry
+        ? "General Inquiry"
+        : "Product No. " + productId + " · " + productName;
 
+    // 查找已有开放会话
     const { data: existing, error: findError } = await client
       .from("chat_conversations")
       .select("id")
@@ -290,6 +318,7 @@
     if (existing) {
       conversationId = existing.id;
     } else {
+      // 创建新会话
       const { data, error } = await client
         .from("chat_conversations")
         .insert({
@@ -311,6 +340,7 @@
       await client.removeChannel(channel);
     }
 
+    // 监听管理员回复
     channel = client
       .channel("zb-chat-" + conversationId)
       .on(
@@ -330,38 +360,41 @@
     showStatus("Send us a message. We'll reply as soon as possible.");
   }
 
+  // 关闭聊天窗口
   document.getElementById("zb-chat-close")
     .addEventListener("click", () => {
       panel.classList.remove("open");
     });
 
+  // 打开聊天窗口
   function openChat(event) {
-  if (event && typeof event.preventDefault === "function") {
-    event.preventDefault();
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+
+    panel.classList.add("open");
+
+    startChat().catch(error => {
+      console.error("ZINBEAR Chat:", error);
+
+      console.error(
+        "Chat error details:",
+        JSON.stringify(error, Object.getOwnPropertyNames(error))
+      );
+
+      showStatus("Unable to connect. Please try again later.");
+    });
   }
 
-  panel.classList.add("open");
+  // 产品详情页入口
+  document.getElementById("chat-open")
+    ?.addEventListener("click", openChat);
 
-  startChat().catch(error => {
-    console.error("ZINBEAR Chat:", error);
-    console.error(
-      "Chat error details:",
-      JSON.stringify(error, Object.getOwnPropertyNames(error))
-    );
-    showStatus("Unable to connect. Please try again later.");
-  });
-}
+  // 首页 CONTACT 入口
+  document.getElementById("contact-chat-open")
+    ?.addEventListener("click", openChat);
 
-// 产品详情页入口
-document.getElementById("chat-open")
-  ?.addEventListener("click", openChat);
-
-// 首页 CONTACT 入口
-document.getElementById("contact-chat-open")
-  ?.addEventListener("click", openChat);
-      event.preventDefault();
-      panel.classList.add("open");
-
+  // 发送顾客消息
   document.getElementById("zb-chat-form")
     .addEventListener("submit", async event => {
       event.preventDefault();
@@ -372,6 +405,7 @@ document.getElementById("contact-chat-open")
 
       sending = true;
       sendButton.disabled = true;
+
       showStatus("Sending...");
 
       try {
@@ -399,15 +433,18 @@ document.getElementById("contact-chat-open")
 
         if (error) throw error;
 
-        // 主动显示消息；如果 Realtime 已经显示过，ID 去重会阻止重复
+        // 主动显示消息，Realtime 重复消息由 ID 去重
         addMessage(inserted);
 
         input.value = "";
+
         showStatus("Message sent.");
 
       } catch (error) {
         console.error("ZINBEAR Chat:", error);
+
         showStatus("Message failed. Please try again.");
+
       } finally {
         sending = false;
         sendButton.disabled = false;
