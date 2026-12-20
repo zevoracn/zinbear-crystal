@@ -1,3 +1,4 @@
+
 (function () {
   if (!window.CMS || !window.zinbearSupabase) {
     console.error("ZINBEAR: CMS or Supabase is not ready.");
@@ -79,10 +80,14 @@
 
       const internalId = Number(match[1]);
 
-      // Automatically record the publishing date for new products.
-      const publishedAt = new Date()
-        .toISOString()
-        .slice(0, 10);
+      // Automatically record the local publishing date.
+      const now = new Date();
+
+      const publishedAt = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+      ].join("-");
 
       return data
         .set("id", internalId)
