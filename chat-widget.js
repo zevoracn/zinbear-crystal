@@ -204,12 +204,23 @@
     statusBox.textContent = message;
   }
 
+  // 根据数据库消息 ID 去重，防止主动发送和 Realtime 重复显示
   function addMessage(message) {
+    if (!message || !message.id) return;
+
+    const existingMessage = messagesBox.querySelector(
+      '[data-message-id="' + message.id + '"]'
+    );
+
+    if (existingMessage) return;
+
     const bubble = document.createElement("div");
 
     bubble.className =
       "zb-chat-message " +
       (message.sender_type === "admin" ? "admin" : "customer");
+
+    bubble.dataset.messageId = message.id;
 
     bubble.textContent = message.message || "";
 
@@ -378,7 +389,9 @@
 
         if (error) throw error;
 
+        // 主动显示消息；如果 Realtime 已经显示过，ID 去重会阻止重复
         addMessage(inserted);
+
         input.value = "";
         showStatus("Message sent.");
 
