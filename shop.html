@@ -29,11 +29,21 @@
 </section>
 
 <main class="wrap">
-  <div class="products" id="shop-products">
-  <p>Loading products...</p>
-</div>
 
-<div class="shop-pagination" id="shop-pagination"></div>
+  <!-- Product Sorting -->
+  <div class="shop-toolbar">
+    <label for="product-sort">SORT BY</label>
+    <select id="product-sort">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+    </select>
+  </div>
+
+  <div class="products" id="shop-products">
+    <p>Loading products...</p>
+  </div>
+
+  <div class="shop-pagination" id="shop-pagination"></div>
 </main>
 
 <footer class="site-footer" id="contact">
@@ -69,10 +79,13 @@
 <script>
 const container = document.getElementById("shop-products");
 const pagination = document.getElementById("shop-pagination");
+const sortSelect = document.getElementById("product-sort");
 
 const PRODUCTS_PER_PAGE = 20;
+
 let allProducts = [];
 let currentPage = 1;
+let currentSort = "newest";
 
 // 图片路径处理
 function getImageUrl(path) {
@@ -80,7 +93,7 @@ function getImageUrl(path) {
   return new URL(path, document.baseURI).href;
 }
 
-// 加载单个产品
+// 读取单个产品
 async function loadProduct(id) {
   try {
     const response = await fetch(`product/${id}.json`, {
@@ -94,6 +107,56 @@ async function loadProduct(id) {
     console.error(`Product ${id} failed to load:`, error);
     return null;
   }
+}
+
+// 解析发布时间
+function getPublishedTime(product) {
+  const value = product.published_at;
+
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    return null;
+  }
+
+  const time = Date.parse(value + "T00:00:00Z");
+
+  if (Number.isNaN(time)) return null;
+
+  const date = new Date(time);
+
+  if (date.toISOString().slice(0, 10) !== value) {
+    return null;
+  }
+
+  return time;
+}
+
+// 排序产品
+function sortProducts() {
+  allProducts.sort((a, b) => {
+    const dateA = getPublishedTime(a.product);
+    const dateB = getPublishedTime(b.product);
+
+    // 没有有效发布时间的产品排在最后
+    if (dateA === null && dateB !== null) return 1;
+    if (dateA !== null && dateB === null) return -1;
+
+    // 两个产品都没有日期时按 ID 排序
+    if (dateA === null && dateB === null) {
+      return a.id - b.id;
+    }
+
+    if (dateA !== dateB) {
+      return currentSort === "newest"
+        ? dateB - dateA
+        : dateA - dateB;
+    }
+
+    // 日期相同，按 ID 从大到小
+    return b.id - a.id;
+  });
 }
 
 // 创建产品卡片
@@ -128,7 +191,7 @@ function createProductCard(product, id) {
 }
 
 // 渲染当前页产品
-function renderProducts() {
+function renderProducts(scrollToList = false) {
   const start = (currentPage - 1) * PRODUCTS_PER_PAGE;
   const end = start + PRODUCTS_PER_PAGE;
   const pageProducts = allProducts.slice(start, end);
@@ -141,11 +204,12 @@ function renderProducts() {
 
   renderPagination();
 
-  // 切换页码后回到产品列表顶部
-  container.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  if (scrollToList) {
+    container.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 }
 
 // 渲染分页
@@ -171,7 +235,7 @@ function renderPagination() {
   previous.addEventListener("click", () => {
     if (currentPage > 1) {
       currentPage--;
-      renderProducts();
+      renderProducts(true);
     }
   });
 
@@ -193,7 +257,7 @@ function renderPagination() {
 
     button.addEventListener("click", () => {
       currentPage = page;
-      renderProducts();
+      renderProducts(true);
     });
 
     pages.appendChild(button);
@@ -209,12 +273,21 @@ function renderPagination() {
   next.addEventListener("click", () => {
     if (currentPage < totalPages) {
       currentPage++;
-      renderProducts();
+      renderProducts(true);
     }
   });
 
   pagination.appendChild(next);
 }
+
+// 切换排序
+sortSelect.addEventListener("change", () => {
+  currentSort = sortSelect.value;
+  currentPage = 1;
+
+  sortProducts();
+  renderProducts(true);
+});
 
 // 初始化 Shop
 async function initShop() {
@@ -244,9 +317,7 @@ async function initShop() {
       }))
     );
 
-    allProducts = results.filter(
-      item => item.product
-    );
+    allProducts = results.filter(item => item.product);
 
     if (allProducts.length === 0) {
       container.textContent = "No products available.";
@@ -254,6 +325,7 @@ async function initShop() {
       return;
     }
 
+    sortProducts();
     currentPage = 1;
     renderProducts();
 
