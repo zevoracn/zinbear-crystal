@@ -360,18 +360,6 @@ document.getElementById("contact-chat-open")
       event.preventDefault();
       panel.classList.add("open");
 
-      try {
-        await startChat();
-      } catch (error) {
-        console.error("ZINBEAR Chat:", error);
-        console.error("Chat error details:", JSON.stringify(
-          error,
-          Object.getOwnPropertyNames(error)
-        ));
-        showStatus("Unable to connect. Please try again later.");
-      }
-    });
-
   document.getElementById("zb-chat-form")
     .addEventListener("submit", async event => {
       event.preventDefault();
