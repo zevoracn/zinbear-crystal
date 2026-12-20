@@ -381,6 +381,9 @@ header a {
   const SUPABASE_KEY =
     "sb_publishable_s3fgiAUbDqCjYGqWtPbXww_sjt4Ma5h";
 
+  const ADMIN_UID =
+    "e604b557-2bf5-44d2-aab7-8e687cffd5d2";
+
   const client = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
@@ -391,6 +394,7 @@ header a {
   let conversations = [];
   let currentFilter = "all";
   let messageChannel = null;
+  let conversationChannel = null;
   let sending = false;
 
   const $ = id => document.getElementById(id);
@@ -432,6 +436,7 @@ header a {
     box.scrollTop = box.scrollHeight;
   }
 
+  // Check administrator identity without querying chat_admins.
   async function checkAdmin() {
     const { data, error } = await client.auth.getSession();
 
@@ -444,16 +449,7 @@ header a {
 
     currentUser = data.session.user;
 
-    // Verify administrator permission through the database.
-    const { data: admin, error: adminError } = await client
-      .from("chat_admins")
-      .select("user_id")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (adminError) throw adminError;
-
-    if (!admin) {
+    if (currentUser.id !== ADMIN_UID) {
       document.body.innerHTML =
         "<h2 style='padding:40px'>Access denied. Administrator only.</h2>";
       return false;
@@ -552,7 +548,10 @@ header a {
       div.appendChild(status);
 
       div.addEventListener("click", () => {
-        openConversation(item);
+        openConversation(item).catch(error => {
+          console.error("Open conversation failed:", error);
+          notice("Loading messages failed: " + error.message);
+        });
       });
 
       list.appendChild(div);
@@ -738,7 +737,7 @@ header a {
       await loadSettings();
       await loadConversations();
 
-      client
+      conversationChannel = client
         .channel("admin-conversation-updates")
         .on(
           "postgres_changes",
@@ -748,7 +747,11 @@ header a {
             table: "chat_conversations"
           },
           async () => {
-            await loadConversations();
+            try {
+              await loadConversations();
+            } catch (error) {
+              console.error("Conversation refresh failed:", error);
+            }
           }
         )
         .subscribe();
@@ -766,3 +769,4 @@ header a {
 
 </body>
 </html>
+```
