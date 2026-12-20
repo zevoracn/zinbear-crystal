@@ -225,12 +225,12 @@
   }
 }
 /* Crystal Meaning Note */
-.product-meaning-note {
+p.product-meaning-note {
   font-size: 10px !important;
-  color: #999;
-  text-align: left;
+  color: #999 !important;
+  text-align: left !important;
   line-height: 1.6;
   margin-top: 14px;
   font-weight: 400;
-  font-style: italic;
+  font-style: italic !important;
 }
