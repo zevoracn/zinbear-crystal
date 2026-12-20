@@ -335,8 +335,28 @@
       panel.classList.remove("open");
     });
 
-  document.getElementById("chat-open")
-    ?.addEventListener("click", async event => {
+  function openChat(event) {
+  event.preventDefault();
+
+  panel.classList.add("open");
+
+  startChat().catch(error => {
+    console.error("ZINBEAR Chat:", error);
+    console.error(
+      "Chat error details:",
+      JSON.stringify(error, Object.getOwnPropertyNames(error))
+    );
+    showStatus("Unable to connect. Please try again later.");
+  });
+}
+
+// 产品详情页入口
+document.getElementById("chat-open")
+  ?.addEventListener("click", openChat);
+
+// 首页 CONTACT 入口
+document.getElementById("contact-chat-open")
+  ?.addEventListener("click", openChat);
       event.preventDefault();
       panel.classList.add("open");
 
