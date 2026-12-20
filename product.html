@@ -24,7 +24,7 @@
 
 <main class="wrap">
 
-  <section class="detail">
+  <section class="detail" style="visibility: hidden;">
     <div class="gallery">
       <div class="gallery-main">
         <img id="product-image"
@@ -272,6 +272,8 @@ async function initProduct() {
   if (!item) {
     document.querySelector(".detail-copy").innerHTML =
       "<h1>Product Not Found</h1>";
+
+    document.querySelector(".detail").style.visibility = "visible";
     return;
   }
 
@@ -323,6 +325,9 @@ if (item.published_at) {
   // 水晶寓意
   document.getElementById("product-meaning").textContent =
     item.meaning || "";
+
+  // 当前产品数据加载完成，显示详情
+  document.querySelector(".detail").style.visibility = "visible";
 
   // 自动读取产品列表，并排除当前产品
 const allProductIds = await loadAllProductIds();
