@@ -1,3 +1,4 @@
+
 backend:
   name: turbo-github
   turbo_site_id: 29a73f43-adbc-4816-b9d3-4ead80402997
@@ -73,3 +74,26 @@ collections:
           name: "product_id"
           widget: "number"
           value_type: "int"
+
+  - name: "homepage"
+    label: "Homepage Banners"
+    files:
+      - name: "banners"
+        label: "Homepage Banners"
+        file: "homepage.json"
+        format: "json"
+        fields:
+          - label: "Banner 1"
+            name: "banner_1"
+            widget: "image"
+            required: false
+
+          - label: "Banner 2"
+            name: "banner_2"
+            widget: "image"
+            required: false
+
+          - label: "Banner 3"
+            name: "banner_3"
+            widget: "image"
+            required: false
