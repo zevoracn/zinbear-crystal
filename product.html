@@ -45,6 +45,7 @@
       <h1 id="product-name">Woven Crystal Bracelet</h1>
 
       <p id="product-code" class="product-code"></p>
+      <p id="product-published" class="product-published"></p>
 
       <h3>Product Introduction</h3>
       <p id="product-introduction"></p>
@@ -283,6 +284,26 @@ async function initProduct() {
     item.product_code
       ? "Product No. " + item.product_code
       : "";
+
+  // 产品上架日期
+const publishedElement =
+  document.getElementById("product-published");
+
+if (item.published_at) {
+  const date = new Date(item.published_at + "T00:00:00");
+
+  publishedElement.textContent =
+    "Published Date: " +
+    date.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+  publishedElement.style.display = "block";
+} else {
+  publishedElement.style.display = "none";
+}
 
   // 产品图片组
   renderProductGallery(item);
