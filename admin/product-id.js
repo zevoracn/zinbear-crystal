@@ -1,4 +1,3 @@
-
 (function () {
   if (!window.CMS || !window.zinbearSupabase) {
     console.error("ZINBEAR: CMS or Supabase is not ready.");
@@ -14,7 +13,8 @@
       const existingId = data.get("id");
       const existingCode = data.get("product_code");
 
-      // Preserve existing IDs when editing products.
+      // Editing an existing product:
+      // Preserve its original ID, code and publish date.
       if (existingId != null && existingCode) {
         return;
       }
@@ -79,9 +79,15 @@
 
       const internalId = Number(match[1]);
 
+      // Automatically record the publishing date for new products.
+      const publishedAt = new Date()
+        .toISOString()
+        .slice(0, 10);
+
       return data
         .set("id", internalId)
-        .set("product_code", result.product_code);
+        .set("product_code", result.product_code)
+        .set("published_at", publishedAt);
     }
   });
 
