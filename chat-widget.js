@@ -8,9 +8,18 @@
     return;
   }
 
+  // 顾客聊天使用独立的登录存储，不读取后台管理员 Session
   const client = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_KEY
+    SUPABASE_KEY,
+    {
+      auth: {
+        storageKey: "zinbear_customer_chat_auth",
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    }
   );
 
   const productId = Number(
@@ -149,6 +158,7 @@
       }
     }
   `;
+
   document.head.appendChild(style);
 
   const panel = document.createElement("div");
@@ -180,10 +190,13 @@
 
   const messagesBox =
     document.getElementById("zb-chat-messages");
+
   const statusBox =
     document.getElementById("zb-chat-status");
+
   const input =
     document.getElementById("zb-chat-input");
+
   const sendButton =
     document.getElementById("zb-chat-send");
 
@@ -204,8 +217,9 @@
     messagesBox.scrollTop = messagesBox.scrollHeight;
   }
 
+  // 获取独立的顾客匿名身份
   async function getCustomer() {
-    let { data, error } = await client.auth.getSession();
+    const { data, error } = await client.auth.getSession();
 
     if (error) throw error;
 
@@ -239,6 +253,9 @@
     showStatus("Connecting...");
 
     const customer = await getCustomer();
+
+    console.log("ZINBEAR customer UID:", customer.id);
+    console.log("Is anonymous:", customer.is_anonymous);
 
     const productName =
       document.getElementById("product-name")?.textContent.trim()
@@ -316,6 +333,10 @@
         await startChat();
       } catch (error) {
         console.error("ZINBEAR Chat:", error);
+        console.error("Chat error details:", JSON.stringify(
+          error,
+          Object.getOwnPropertyNames(error)
+        ));
         showStatus("Unable to connect. Please try again later.");
       }
     });
@@ -333,7 +354,11 @@
       showStatus("Sending...");
 
       try {
-        const { data } = await client.auth.getSession();
+        const { data, error: sessionError } =
+          await client.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
         const customer = data.session?.user;
 
         if (!customer) {
