@@ -336,7 +336,9 @@
     });
 
   function openChat(event) {
-  event.preventDefault();
+  if (event) {
+    event.preventDefault();
+  }
 
   panel.classList.add("open");
 
