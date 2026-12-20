@@ -224,3 +224,11 @@
     min-width: 140px;
   }
 }
+/* Crystal Meaning Note */
+.product-meaning-note {
+  font-size: 0.75em;
+  color: #999;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 14px;
+}
