@@ -181,3 +181,46 @@
   font-size: 11px;
   letter-spacing: 0.5px;
 }
+
+/* SHOP SORT TOOLBAR */
+.shop-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.shop-toolbar label {
+  color: #8d7d91;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.shop-toolbar select {
+  min-width: 155px;
+  padding: 10px 32px 10px 12px;
+  border: 1px solid #e5dbe9;
+  border-radius: 0;
+  background: #fffdfd;
+  color: #80649a;
+  font-family: var(--sans);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.shop-toolbar select:focus {
+  outline: 1px solid #a58bb2;
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .shop-toolbar {
+    margin-bottom: 20px;
+  }
+
+  .shop-toolbar select {
+    min-width: 140px;
+  }
+}
