@@ -30,8 +30,10 @@
 
 <main class="wrap">
   <div class="products" id="shop-products">
-    <p>Loading products...</p>
-  </div>
+  <p>Loading products...</p>
+</div>
+
+<div class="shop-pagination" id="shop-pagination"></div>
 </main>
 
 <footer class="site-footer" id="contact">
@@ -66,12 +68,19 @@
 
 <script>
 const container = document.getElementById("shop-products");
+const pagination = document.getElementById("shop-pagination");
 
+const PRODUCTS_PER_PAGE = 20;
+let allProducts = [];
+let currentPage = 1;
+
+// 图片路径处理
 function getImageUrl(path) {
   if (!path) return "";
   return new URL(path, document.baseURI).href;
 }
 
+// 加载单个产品
 async function loadProduct(id) {
   try {
     const response = await fetch(`product/${id}.json`, {
@@ -87,6 +96,7 @@ async function loadProduct(id) {
   }
 }
 
+// 创建产品卡片
 function createProductCard(product, id) {
   const link = document.createElement("a");
   link.className = "product-card";
@@ -104,7 +114,8 @@ function createProductCard(product, id) {
   title.textContent = product.name || "Crystal Bracelet";
 
   const description = document.createElement("p");
-  description.textContent = product.subtitle || product.introduction || "";
+  description.textContent =
+    product.subtitle || product.introduction || "";
 
   const view = document.createElement("span");
   view.className = "view";
@@ -116,6 +127,96 @@ function createProductCard(product, id) {
   return link;
 }
 
+// 渲染当前页产品
+function renderProducts() {
+  const start = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const end = start + PRODUCTS_PER_PAGE;
+  const pageProducts = allProducts.slice(start, end);
+
+  container.innerHTML = "";
+
+  pageProducts.forEach(({ id, product }) => {
+    container.appendChild(createProductCard(product, id));
+  });
+
+  renderPagination();
+
+  // 切换页码后回到产品列表顶部
+  container.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// 渲染分页
+function renderPagination() {
+  const totalPages = Math.ceil(
+    allProducts.length / PRODUCTS_PER_PAGE
+  );
+
+  pagination.innerHTML = "";
+
+  if (totalPages <= 1) {
+    pagination.style.display = "none";
+    return;
+  }
+
+  pagination.style.display = "flex";
+
+  const previous = document.createElement("button");
+  previous.textContent = "← PREVIOUS";
+  previous.className = "shop-page-button";
+  previous.disabled = currentPage === 1;
+
+  previous.addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderProducts();
+    }
+  });
+
+  pagination.appendChild(previous);
+
+  const pages = document.createElement("div");
+  pages.className = "shop-page-numbers";
+
+  for (let page = 1; page <= totalPages; page++) {
+    const button = document.createElement("button");
+
+    button.textContent = page;
+    button.className = "shop-page-number";
+
+    if (page === currentPage) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "page");
+    }
+
+    button.addEventListener("click", () => {
+      currentPage = page;
+      renderProducts();
+    });
+
+    pages.appendChild(button);
+  }
+
+  pagination.appendChild(pages);
+
+  const next = document.createElement("button");
+  next.textContent = "NEXT →";
+  next.className = "shop-page-button";
+  next.disabled = currentPage === totalPages;
+
+  next.addEventListener("click", () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderProducts();
+    }
+  });
+
+  pagination.appendChild(next);
+}
+
+// 初始化 Shop
 async function initShop() {
   try {
     const response = await fetch("products.json", {
@@ -128,27 +229,39 @@ async function initShop() {
 
     const ids = await response.json();
 
-    const products = await Promise.all(
-      ids.map(async id => ({
+    const uniqueIds = [
+      ...new Set(
+        ids.map(Number).filter(
+          id => Number.isInteger(id) && id > 0
+        )
+      )
+    ];
+
+    const results = await Promise.all(
+      uniqueIds.map(async id => ({
         id,
         product: await loadProduct(id)
       }))
     );
 
-    container.innerHTML = "";
+    allProducts = results.filter(
+      item => item.product
+    );
 
-    products.forEach(({id, product}) => {
-      if (!product) return;
-      container.appendChild(createProductCard(product, id));
-    });
-
-    if (!container.children.length) {
+    if (allProducts.length === 0) {
       container.textContent = "No products available.";
+      pagination.style.display = "none";
+      return;
     }
+
+    currentPage = 1;
+    renderProducts();
 
   } catch (error) {
     console.error("Shop loading error:", error);
-    container.textContent = "Unable to load products. Please try again later.";
+
+    container.textContent =
+      "Unable to load products. Please try again later.";
   }
 }
 
