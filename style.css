@@ -64,3 +64,112 @@
     height: 62px;
   }
 }
+/* =================================
+   ZINBEAR SHOP - PRODUCT GRID
+================================= */
+
+/* Desktop: 4 products per row */
+#shop-products.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 42px 24px;
+}
+
+/* Product images: preserve original proportions */
+#shop-products .image-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #faf7fb;
+}
+
+#shop-products .product-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  aspect-ratio: auto;
+  transition: transform 0.5s ease;
+}
+
+#shop-products .product-card:hover img {
+  transform: scale(1.035);
+}
+
+/* Product title */
+#shop-products .product-card h3 {
+  font-size: 22px;
+}
+
+/* Pagination */
+.shop-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 55px 0 15px;
+}
+
+.shop-page-numbers {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shop-page-button,
+.shop-page-number {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #e5dbe9;
+  background: #fffdfd;
+  color: #80649a;
+  font: 500 11px var(--sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.shop-page-number.active {
+  background: #765a86;
+  color: white;
+  border-color: #765a86;
+}
+
+.shop-page-button:hover:not(:disabled),
+.shop-page-number:hover:not(.active) {
+  background: #f5eff7;
+}
+
+.shop-page-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Tablet and mobile: 2 products per row */
+@media (max-width: 800px) {
+  #shop-products.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+
+  #shop-products .product-card h3 {
+    font-size: 21px;
+  }
+
+  .shop-pagination {
+    gap: 7px;
+    margin-top: 38px;
+  }
+
+  .shop-page-button,
+  .shop-page-number {
+    min-width: 32px;
+    height: 34px;
+    padding: 0 8px;
+  }
+}
