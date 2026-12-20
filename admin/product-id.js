@@ -9,6 +9,15 @@
     name: "preSave",
 
     handler: async function ({ entry }) {
+
+      // Only process the Products collection.
+      // Skip Homepage Banners and all other collections.
+      const collection = entry.get("collection");
+
+      if (collection !== "products") {
+        return;
+      }
+
       const data = entry.get("data");
 
       const existingId = data.get("id");
