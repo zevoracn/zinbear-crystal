@@ -113,8 +113,28 @@
 const params = new URLSearchParams(window.location.search);
 const id = Number(params.get("id")) || 1;
 
-// 当前已有产品 ID
-const allProductIds = [1, 2, 3, 4, 5];
+// 自动读取全部产品 ID
+async function loadAllProductIds() {
+  try {
+    const response = await fetch("products.json", {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) {
+      throw new Error("Cannot load products.json");
+    }
+
+    const ids = await response.json();
+
+    return [...new Set(
+      ids.map(Number).filter(id => Number.isInteger(id) && id > 0)
+    )];
+
+  } catch (error) {
+    console.error("Cannot load product IDs:", error);
+    return [];
+  }
+}
 
 const loadingProducts = {};
 
@@ -283,10 +303,12 @@ async function initProduct() {
   document.getElementById("product-meaning").textContent =
     item.meaning || "";
 
-  // 排除当前产品
-  const otherIds = allProductIds.filter(
-    productId => productId !== id
-  );
+  // 自动读取产品列表，并排除当前产品
+const allProductIds = await loadAllProductIds();
+
+const otherIds = allProductIds.filter(
+  productId => productId !== id
+);
 
   // 随机推荐最多3个产品
   const randomIds = shuffle(otherIds).slice(0, 3);
