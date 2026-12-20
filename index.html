@@ -34,12 +34,9 @@
       <a class="btn" href="shop.html">EXPLORE THE COLLECTION&nbsp; →</a>
     </div>
 
-    <div class="hero-photo" id="hero-photo">
-  <button class="hero-arrow prev" id="prev-slide" aria-label="Previous slide">‹</button>
-  <button class="hero-arrow next" id="next-slide" aria-label="Next slide">›</button>
-</div>
+    <div class="hero-photo" id="hero-photo"></div>
 
-    <div class="dots" id="banner-dots"></div>
+<div class="dots" id="banner-dots"></div>
   </section>
 </main>
 
@@ -84,20 +81,119 @@
 </footer>
 
 <script>
-const slides = [...document.querySelectorAll('.hero-photo img')];
-const dots = [...document.querySelectorAll('.dots button')];
+<script>
+const heroPhoto = document.getElementById("hero-photo");
+const dotsContainer = document.getElementById("banner-dots");
 
+let slides = [];
+let dots = [];
 let current = 0;
+let autoplay = null;
 
-function showSlide(i) {
-  current = i;
-  slides.forEach((el, n) => el.classList.toggle('active', n === i));
-  dots.forEach((el, n) => el.classList.toggle('active', n === i));
+// Read banner images from homepage.json
+async function loadBanners() {
+  try {
+    const response = await fetch("./homepage.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load homepage.json");
+    }
+
+    const data = await response.json();
+
+    // Collect available banner images
+    const bannerPaths = [
+      data.banner_1,
+      data.banner_2,
+      data.banner_3
+    ].filter(path => typeof path === "string" && path.trim() !== "");
+
+    // Clear previous content
+    heroPhoto.innerHTML = "";
+    dotsContainer.innerHTML = "";
+
+    slides = [];
+    dots = [];
+    current = 0;
+
+    // Create banner images
+    bannerPaths.forEach((path, index) => {
+      const img = document.createElement("img");
+
+      img.src = path.trim().startsWith("/")
+        ? path.trim()
+        : "./" + path.trim().replace(/^\.?\//, "");
+
+      img.alt = "ZINBEAR crystal jewelry banner";
+      img.classList.toggle("active", index === 0);
+
+      heroPhoto.appendChild(img);
+      slides.push(img);
+    });
+
+    // Create horizontal navigation lines
+    if (slides.length > 1) {
+      slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Slide " + (index + 1));
+        dot.classList.toggle("active", index === 0);
+
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          restartAutoplay();
+        });
+
+        dotsContainer.appendChild(dot);
+        dots.push(dot);
+      });
+
+      startAutoplay();
+    } else {
+      dotsContainer.style.display = "none";
+    }
+
+  } catch (error) {
+    console.error("ZINBEAR Banner Error:", error);
+  }
 }
 
-dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+// Switch banner
+function showSlide(index) {
+  if (slides.length === 0) return;
 
-setInterval(() => showSlide((current + 1) % slides.length), 5000);
+  current = index;
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle("active", i === current);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle("active", i === current);
+  });
+}
+
+// Automatic rotation every 5 seconds
+function startAutoplay() {
+  if (slides.length <= 1) return;
+
+  autoplay = setInterval(() => {
+    showSlide((current + 1) % slides.length);
+  }, 5000);
+}
+
+// Restart timer after manual selection
+function restartAutoplay() {
+  clearInterval(autoplay);
+  startAutoplay();
+}
+
+// Load banners when the page opens
+loadBanners();
+</script>
 </script>
 
 </body>
