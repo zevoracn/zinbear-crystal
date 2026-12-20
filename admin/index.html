@@ -7,8 +7,36 @@
   <title>ZINBEAR Admin</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    .customer-service-entry {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 99999;
+      padding: 13px 20px;
+      background: #222;
+      color: #fff;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .customer-service-entry:hover {
+      background: #555;
+    }
+  </style>
 </head>
+
 <body>
+
+  <a class="customer-service-entry" href="chat.html">
+    CUSTOMER SERVICE →
+  </a>
+
   <script>
     const SUPABASE_URL = "https://voaxmqminqihgwpbqrsl.supabase.co";
     const SUPABASE_KEY = "sb_publishable_s3fgiAUbDqCjYGqWtPbXww_sjt4Ma5h";
